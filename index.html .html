@@ -1,0 +1,457 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Ximena!</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19, #1e1b4b, #022c22, #0f172a);
+            --text-color: #f1f5f9;
+            --accent-purple: #d946ef;
+            --accent-blue: #38bdf8;
+            --accent-green: #34d399;
+            --neon-border: rgba(168, 85, 247, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Guirnalda de luces decorativa superior */
+        .lights {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .light {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: flash 1s infinite alternate;
+        }
+        .light:nth-child(3n+1) { background-color: var(--accent-blue); box-shadow: 0 0 10px var(--accent-blue); animation-delay: 0s; }
+        .light:nth-child(3n+2) { background-color: var(--accent-purple); box-shadow: 0 0 10px var(--accent-purple); animation-delay: 0.3s; }
+        .light:nth-child(3n+3) { background-color: var(--accent-green); box-shadow: 0 0 10px var(--accent-green); animation-delay: 0.6s; }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--neon-border);
+            z-index: 5;
+            position: relative;
+        }
+
+        /* Marcos decorativos en las esquinas */
+        .corner-deco {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+        .top-left { top: 15px; left: 15px; }
+        .top-right { top: 15px; right: 15px; }
+        .bottom-left { bottom: 15px; left: 15px; }
+        .bottom-right { bottom: 15px; right: 15px; }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .highlight-blue { color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 5px rgba(56, 189, 248, 0.5); }
+        .highlight-purple { color: var(--accent-purple); font-weight: bold; text-shadow: 0 0 5px rgba(217, 70, 239, 0.5); }
+        .highlight-green { color: var(--accent-green); font-weight: bold; text-shadow: 0 0 5px rgba(52, 211, 153, 0.5); }
+
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 35px 0;
+            font-weight: 900;
+            animation: pulse-glow 2.5s infinite alternate;
+        }
+
+        /* Contenedor del Regalo Interactivo */
+        .interactive-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 30px auto 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .gift-box {
+            font-size: 110px;
+            transition: transform 0.15s ease;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+        }
+
+        .gift-box:hover {
+            transform: scale(1.08);
+        }
+
+        .gift-box.shake {
+            animation: shake 0.25s ease-in-out infinite;
+        }
+
+        .cake-box {
+            font-size: 110px;
+            display: none;
+            position: absolute;
+            filter: drop-shadow(0 0 20px rgba(217, 70, 239, 0.6));
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .click-counter {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.07);
+            padding: 6px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .emoji-footer {
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+        }
+
+        /* Globos Flotantes de Decoración de fondo */
+        .balloon-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .floating-balloon {
+            position: absolute;
+            font-size: 3rem;
+            bottom: -100px;
+            animation: floatUp 12s linear infinite;
+            opacity: 0.6;
+        }
+
+        /* Lienzo para la lluvia de partículas */
+        #fxCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* Animaciones */
+        @keyframes flash {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255,255,255,0.2)); }
+            100% { transform: scale(1.04); filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.6)); }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(3px, 1px) rotate(0deg); }
+            20% { transform: translate(-3px, -2px) rotate(-2deg); }
+            40% { transform: translate(-1px, 2px) rotate(2deg); }
+            60% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-2px, -1px) rotate(1deg); }
+            100% { transform: translate(1px, 2px) rotate(0deg); }
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+            70% { transform: scale(1.2) rotate(10deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            50% { transform: translateY(-50vh) translateX(20px) rotate(10deg); }
+            100% { transform: translateY(-110vh) translateX(-20px) rotate(-10deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Guirnalda de luces superiores -->
+    <div class="lights">
+        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+    </div>
+
+    <!-- Globos flotantes en el fondo -->
+    <div class="balloon-decorations">
+        <div class="floating-balloon" style="left: 5%; animation-delay: 0s;">🎈</div>
+        <div class="floating-balloon" style="left: 12%; animation-delay: 4s; font-size: 2.5rem;">🎈</div>
+        <div class="floating-balloon" style="right: 7%; animation-delay: 2s;">🎈</div>
+        <div class="floating-balloon" style="right: 15%; animation-delay: 6s; font-size: 2.7rem;">🎈</div>
+    </div>
+
+    <canvas id="fxCanvas"></canvas>
+
+    <div class="container">
+        <!-- Esquinas Decorativas -->
+        <div class="corner-deco top-left">✨</div>
+        <div class="corner-deco top-right">🎉</div>
+        <div class="corner-deco bottom-left">🥳</div>
+        <div class="corner-deco bottom-right">✨</div>
+
+        <!-- Primer Texto -->
+        <p>
+            Holaaa <span class="highlight-purple">Ximena</span> hoy <span class="highlight-blue">11 de Julio</span> cumples años y la verdad te quería regalar una tarjeta de Google play pero recordé que tengo <span class="highlight-green">0$</span> en mis cuentas pero te doy este pequeño regalo (una URL)
+        </p>
+
+        <!-- Título Principal -->
+        <h1>🥳🎉FELIZ CUMPLEAÑOS🎉🥳</h1>
+
+        <!-- Regalo Interactivo -->
+        <div class="interactive-container" id="interactiveBox" onclick="handleGiftClick()">
+            <div id="gift" class="gift-box">🎁</div>
+            <div id="cake" class="cake-box">🎂</div>
+        </div>
+        <div id="counterText" class="click-counter">✨ ¡Presiona el regalo 5 veces! ✨</div>
+
+        <!-- Texto Inferior -->
+        <p>
+            Ojalá hoy te la pases supere bien hoy es tu día xime te quiero mucho y pues Felicidades que cumplas muchos años más amika cuidate mucho
+        </p>
+
+        <!-- Último texto de Emojis -->
+        <div class="emoji-footer">
+            Felicidades 🎂🎁🥳🎉😃🔥🥀💔👍🤓😃🙏👀🔥🔥
+        </div>
+    </div>
+
+    <script>
+        let clicks = 0;
+        const maxClicks = 5;
+        let isBroken = false;
+        
+        const canvas = document.getElementById('fxCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Clase para las partículas
+        class Particle {
+            constructor(x, y, type, isAmbient = false) {
+                this.x = x;
+                this.y = y;
+                this.type = type; 
+                this.isAmbient = isAmbient;
+                
+                if (isAmbient) {
+                    // Confeti ambiental constante (cae suavemente)
+                    this.vx = (Math.random() - 0.5) * 1.5;
+                    this.vy = Math.random() * 1.5 + 1;
+                    this.alpha = Math.random() * 0.5 + 0.4;
+                    this.color = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                    this.size = Math.random() * 4 + 3;
+                } else {
+                    // Explosiones activas
+                    const angle = Math.random() * Math.PI * 2;
+                    let speed = Math.random() * 7 + 2;
+                    
+                    if (type === 'fire') {
+                        this.vx = (Math.random() - 0.5) * 4;
+                        this.vy = -Math.random() * 5 - 2;
+                        this.color = `hsl(${Math.random() * 25 + 15}, 100%, 55%)`;
+                    } else {
+                        this.vx = Math.cos(angle) * speed;
+                        this.vy = Math.sin(angle) * speed;
+                        this.color = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                    }
+                    this.alpha = 1;
+                    this.size = Math.random() * 5 + 4;
+                }
+                
+                this.gravity = type === 'fire' ? -0.04 : 0.08;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                
+                if (this.isAmbient) {
+                    if (this.y > canvas.height) {
+                        this.y = -10;
+                        this.x = Math.random() * canvas.width;
+                    }
+                } else {
+                    this.alpha -= this.type === 'fire' ? 0.025 : 0.012;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                if (this.type === 'confetti' || this.isAmbient) {
+                    ctx.fillRect(this.x, this.y, this.size * 1.4, this.size);
+                } else {
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Generar confeti ambiental inicial de fondo
+        for(let i = 0; i < 60; i++) {
+            particles.push(new Particle(Math.random() * window.innerWidth, Math.random() * window.innerHeight, 'confetti', true));
+        }
+
+        function handleGiftClick() {
+            if (isBroken) return;
+
+            const giftEl = document.getElementById('gift');
+            const cakeEl = document.getElementById('cake');
+            const counterText = document.getElementById('counterText');
+
+            clicks++;
+            
+            giftEl.classList.add('shake');
+            setTimeout(() => giftEl.classList.remove('shake'), 200);
+
+            // Pequeña explosión de confeti en cada click individual para dar feedback
+            const rect = document.getElementById('interactiveBox').getBoundingClientRect();
+            for(let i=0; i<8; i++) {
+                particles.push(new Particle(rect.left + rect.width/2, rect.top + rect.height/2, 'confetti'));
+            }
+
+            if (clicks < maxClicks) {
+                counterText.innerHTML = `¡Sigue así! Faltan <b>${maxClicks - clicks}</b> clicks`;
+            }
+
+            if (clicks >= maxClicks) {
+                isBroken = true;
+                giftEl.style.display = 'none';
+                cakeEl.style.display = 'block';
+                counterText.innerHTML = "🎉 ✨ <b>¡Felicidades Xime!</b> ✨ 🎉";
+                
+                startBigCelebration();
+            }
+        }
+
+        function triggerFireworks() {
+            // Fuegos artificiales masivos por la pantalla
+            const totalFireworks = 4;
+            for(let f=0; f < totalFireworks; f++) {
+                setTimeout(() => {
+                    const fX = Math.random() * canvas.width;
+                    const fY = Math.random() * (canvas.height * 0.45);
+                    for (let i = 0; i < 45; i++) {
+                        particles.push(new Particle(fX, fY, 'firework'));
+                    }
+                }, f * 200);
+            }
+        }
+
+        function startBigCelebration() {
+            const rect = document.getElementById('interactiveBox').getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // Gran explosión inicial al romperse
+            for (let i = 0; i < 70; i++) {
+                particles.push(new Particle(centerX, centerY, 'confetti'));
+                particles.push(new Particle(centerX, centerY, 'fire'));
+            }
+            triggerFireworks();
+
+            // Lluvia festiva e incendios de fuegos continuos en intervalos
+            setInterval(() => {
+                // Fuego continuo saliendo mágicamente del pastel
+                particles.push(new Particle(centerX + (Math.random() - 0.5) * 50, centerY - 20, 'fire'));
+                particles.push(new Particle(centerX + (Math.random() - 0.5) * 50, centerY - 20, 'fire'));
+                
+                // Más confeti volando desde el centro hacia los lados
+                if(Math.random() < 0.4) {
+                    particles.push(new Particle(centerX, centerY, 'confetti'));
+                }
+
+                // Lanzar pirotecnia en el cielo de fondo constantemente
+                if (Math.random() < 0.07) {
+                    const fX = Math.random() * canvas.width;
+                    const fY = Math.random() * (canvas.height * 0.5);
+                    for (let i = 0; i < 25; i++) {
+                        particles.push(new Particle(fX, fY, 'firework'));
+                    }
+                }
+            }, 60);
+        }
+
+        // Bucle principal de Render
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                
+                // Si la partícula no es ambiental y se desvanece, se elimina
+                if (!particles[i].isAmbient && particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
